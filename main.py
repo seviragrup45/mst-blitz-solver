@@ -42,12 +42,12 @@ def solve(data):
     vs = nums[3::3]
     ws = nums[4::3]
     edges = [(w, u, v) for u, v, w in zip(us, vs, ws) if u != v]
-    edges.sort(key=lambda e: e[0])
+    edges.sort(key=lambda e: e[0])  # ascending by weight
 
     parent = list(range(n))
     size = [1] * n
 
-    total = 0
+    total = 0  # exact MST weight, Python ints are exact
     taken = 0
     need = n - 1
     for w, u, v in edges:
